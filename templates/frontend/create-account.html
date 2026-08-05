@@ -1,182 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 {% include 'frontend/shared/header.html' %}
-<body>
+<body class="animated-gaming-gradient min-h-screen text-gray-200">
 {% include 'frontend/shared/navbar.html' %}
-<main class="flex items-center justify-center px-4 py-14">
 
-    <div class="grid lg:grid-cols-2 bg-white rounded-3xl shadow-xl overflow-hidden max-w-6xl w-full">
+<main class="flex items-center justify-center px-6 lg:px-12 py-16">
+    <div class="grid lg:grid-cols-12 bg-gaming-surface border border-white/5 rounded-3xl overflow-hidden shadow-2xl max-w-5xl w-full backdrop-blur-md">
 
-        <!-- LEFT INFO -->
-        <div class="hidden lg:flex bg-indigo-600 text-white p-12 flex-col justify-between">
+        <!-- LEFT: Info block -->
+        <div class="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-gaming-purple/20 via-gaming-blue/20 to-gaming-darker border-r border-white/5 p-12 flex-col justify-between relative overflow-hidden">
+            <!-- Glow background bubbles -->
+            <div class="absolute -top-10 -left-10 w-48 h-48 bg-gaming-purple/10 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-gaming-cyan/10 rounded-full blur-2xl"></div>
 
-            <div>
+            <div class="relative">
+                <span class="inline-flex items-center gap-1.5 bg-gaming-purple/20 text-gaming-purple border border-gaming-purple/30 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-user-plus text-[9px]"></i>
+                    Join the Club
+                </span>
 
-          <span class="bg-white/20 px-4 py-2 rounded-full text-sm">
-            New Customer
-          </span>
-
-                <h1 class="text-5xl font-bold mt-8 leading-tight">
-                    Create your account and start shopping.
+                <h1 class="text-4xl font-extrabold leading-tight mt-8 text-white uppercase tracking-wide">
+                    Create Account
                 </h1>
 
-                <p class="text-indigo-100 mt-6 text-lg">
-                    Save orders, track deliveries, and enjoy faster QR checkout experience.
+                <p class="text-gray-400 mt-4 text-sm leading-relaxed">
+                    Set up your player profile to unlock faster checkouts, keep track of all your digital product keys, and join our gaming hub.
                 </p>
-
             </div>
 
-            <!-- Benefits -->
-            <div class="space-y-5">
-
+            <!-- Benefits Checklist -->
+            <div class="space-y-6 relative mt-12">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">
-                        ⚡
+                    <div class="w-11 h-11 rounded-xl bg-gaming-purple/20 border border-gaming-purple/20 flex items-center justify-center text-gaming-purple text-lg shadow-md">
+                        <i class="fa-solid fa-bolt"></i>
                     </div>
                     <div>
-                        <h3 class="font-semibold">Faster Checkout</h3>
-                        <p class="text-indigo-100 text-sm">Save your details for next time.</p>
+                        <h3 class="font-bold text-white text-sm">Instant Purchases</h3>
+                        <p class="text-gray-400 text-xs mt-0.5">Activate digital keys instantly.</p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">
-                        📦
+                    <div class="w-11 h-11 rounded-xl bg-gaming-cyan/20 border border-gaming-cyan/20 flex items-center justify-center text-gaming-cyan text-lg shadow-md">
+                        <i class="fa-solid fa-list-check"></i>
                     </div>
                     <div>
-                        <h3 class="font-semibold">Order Tracking</h3>
-                        <p class="text-indigo-100 text-sm">Track your purchases easily.</p>
+                        <h3 class="font-bold text-white text-sm">Library Logs</h3>
+                        <p class="text-gray-400 text-xs mt-0.5">Keep track of your game history.</p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">
-                        🔒
+                    <div class="w-11 h-11 rounded-xl bg-gaming-green/20 border border-gaming-green/20 flex items-center justify-center text-gaming-green text-lg shadow-md">
+                        <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div>
-                        <h3 class="font-semibold">Secure Account</h3>
-                        <p class="text-indigo-100 text-sm">Your data is protected.</p>
+                        <h3 class="font-bold text-white text-sm">Protected Downloads</h3>
+                        <p class="text-gray-400 text-xs mt-0.5">Secure bank QR payments.</p>
                     </div>
                 </div>
-
             </div>
-
         </div>
 
-
-        <!-- RIGHT FORM -->
-        <div class="p-8 md:p-12">
-
+        <!-- RIGHT: Form block -->
+        <div class="lg:col-span-7 p-8 md:p-12">
             <div class="mb-8">
-
-                <p class="text-indigo-600 font-medium">
-                    New customer
+                <p class="text-gaming-purple font-bold tracking-widest text-xs uppercase mb-1">Registration</p>
+                <h2 class="text-3xl font-extrabold text-white uppercase tracking-wide">Register Account</h2>
+                <p class="text-gray-400 mt-2 text-sm">
+                    Fill in your user credentials to create a new profile.
                 </p>
-
-                <h2 class="text-4xl font-bold mt-2">
-                    Create account
-                </h2>
-
-                <p class="text-gray-500 mt-3">
-                    Fill in your details to register a new account.
-                </p>
-
             </div>
-
 
             <form class="space-y-5">
-
-                <!-- Name -->
+                <!-- Name inputs -->
                 <div class="grid md:grid-cols-2 gap-4">
-
-                    <div>
-                        <label class="block font-medium mb-2">
-                            First Name
-                        </label>
-
-                        <input type="text"
-                               placeholder="Alex"
-                               class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600">
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">First Name</label>
+                        <input
+                            type="text"
+                            placeholder="e.g. Alex"
+                            class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                            required
+                        />
                     </div>
 
-                    <div>
-                        <label class="block font-medium mb-2">
-                            Last Name
-                        </label>
-
-                        <input type="text"
-                               placeholder="Morgan"
-                               class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600">
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Last Name</label>
+                        <input
+                            type="text"
+                            placeholder="e.g. Morgan"
+                            class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                            required
+                        />
                     </div>
-
                 </div>
-
 
                 <!-- Email -->
-                <div>
-                    <label class="block font-medium mb-2">
-                        Email
-                    </label>
-
-                    <input type="email"
-                           placeholder="alex@example.com"
-                           class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600">
+                <div class="flex flex-col">
+                    <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Email Address</label>
+                    <input
+                        type="email"
+                        placeholder="your-email@example.com"
+                        class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                        required
+                    />
                 </div>
-
 
                 <!-- Password -->
-                <div>
-                    <label class="block font-medium mb-2">
-                        Password
-                    </label>
-
-                    <input type="password"
-                           placeholder="Create password"
-                           class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600">
+                <div class="flex flex-col">
+                    <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Password</label>
+                    <input
+                        type="password"
+                        placeholder="Choose a strong password"
+                        class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                        required
+                    />
                 </div>
-
 
                 <!-- Confirm Password -->
-                <div>
-                    <label class="block font-medium mb-2">
-                        Confirm Password
-                    </label>
-
-                    <input type="password"
-                           placeholder="Confirm password"
-                           class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600">
+                <div class="flex flex-col">
+                    <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Confirm Password</label>
+                    <input
+                        type="password"
+                        placeholder="Re-enter password"
+                        class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                        required
+                    />
                 </div>
 
-
-                <!-- Submit -->
-                <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-medium text-lg transition">
-                    Create Account
+                <!-- Submit Button -->
+                <button type="submit" class="w-full cyber-btn-primary py-4 rounded-xl font-bold text-base transition flex items-center justify-center gap-2 mt-2">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register Account
                 </button>
-
             </form>
 
-
-            <!-- Divider -->
             <div class="flex items-center gap-4 my-8">
-                <div class="flex-1 h-px bg-gray-200"></div>
-                <span class="text-gray-400 text-sm">OR</span>
-                <div class="flex-1 h-px bg-gray-200"></div>
+                <div class="flex-1 h-px bg-white/5"></div>
+                <span class="text-gray-500 text-xs font-bold uppercase tracking-wider">OR</span>
+                <div class="flex-1 h-px bg-white/5"></div>
             </div>
 
-
-            <!-- Login -->
-            <p class="text-center text-gray-500">
-                Already have an account?
-                <a href="{{ url_for('login') }}" class="text-indigo-600 font-semibold hover:underline">
-                    Login
+            <!-- Login prompt -->
+            <p class="text-center text-gray-400 text-sm">
+                Already registered with us?
+                <a href="{{ url_for('login') }}" class="text-gaming-purple hover:text-white font-bold ml-1.5 transition">
+                    Login Here
                 </a>
             </p>
-
         </div>
 
     </div>
-
 </main>
+
 {% include 'frontend/shared/footer.html' %}
 </body>
 </html>

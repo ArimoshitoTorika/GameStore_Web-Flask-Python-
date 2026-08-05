@@ -1,49 +1,64 @@
-<footer class="bg-white border-t border-gray-200 mt-10">
-  <div class="max-w-full mx-auto px-12 py-10">
-    <div class="grid md:grid-cols-4 gap-8">
+<footer class="bg-[#07070e] border-t border-white/5 mt-16">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       <div>
-        <h3 class="font-bold text-xl mb-4">MarketStore</h3>
-
-        <p class="text-gray-500">
-          Modern e-commerce platform for quality products.
+        <a class="flex items-center gap-3 cursor-pointer mb-5" href="{{ url_for('home') }}">
+          <div class="w-9 h-9 bg-gradient-to-tr from-gaming-purple to-gaming-blue rounded-lg flex items-center justify-center text-white shadow-md">
+            <i class="fa-solid fa-gamepad text-base"></i>
+          </div>
+          <span class="text-lg font-extrabold tracking-wider text-white">
+            TORIKA<span class="text-gaming-cyan font-light">-GAMES</span>
+          </span>
+        </a>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          The ultimate digital hub for premium video games, indie masterpieces, and next-gen titles. Elevate your playing experience.
         </p>
       </div>
 
       <div>
-        <h4 class="font-semibold mb-4">Quick Link</h4>
-
-        <ul class="space-y-2 text-gray-500">
-          <li><a href="{{ url_for('home') }}">Home</a></li>
-          <li><a href="{{ url_for('products') }}">Products</a></li>
-          <li><a href="{{ url_for('account') }}">Account</a></li>
+        <h4 class="font-semibold text-white tracking-wide mb-4 uppercase text-xs text-gaming-cyan">Explore</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="{{ url_for('home') }}" class="hover:text-white transition">Home</a></li>
+          <li><a href="{{ url_for('products') }}" class="hover:text-white transition">Store Catalog</a></li>
+          <li><a href="{{ url_for('account') }}" class="hover:text-white transition">My Account</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="font-semibold mb-4">Quick Link</h4>
-
-        <ul class="space-y-2 text-gray-500">
-          <li><a href="{{ url_for('cart') }}">Cart</a></li>
-          <li><a href="{{ url_for('checkout') }}">Checkout</a></li>
-          <li><a href="{{ url_for('login') }}">Login</a></li>
+        <h4 class="font-semibold text-white tracking-wide mb-4 uppercase text-xs text-gaming-purple">Account & Cart</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="{{ url_for('cart') }}" class="hover:text-white transition">Shopping Cart</a></li>
+          <li><a href="{{ url_for('checkout') }}" class="hover:text-white transition">Secure Checkout</a></li>
+          <li><a href="{{ url_for('login') }}" class="hover:text-white transition">Login / Register</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="font-semibold mb-4">Contact</h4>
-
-        <ul class="space-y-2 text-gray-500">
-          <li>support@marketstore.com</li>
-          <li>+855 12 345 678</li>
-          <li>Phnom Penh, Cambodia</li>
+        <h4 class="font-semibold text-white tracking-wide mb-4 uppercase text-xs text-gaming-green">Support & Contact</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-envelope text-gaming-green text-xs"></i>
+            support@torikagames.com
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-phone text-gaming-green text-xs"></i>
+            +855 12 345 678
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-gaming-green text-xs"></i>
+            Phnom Penh, Cambodia
+          </li>
         </ul>
       </div>
     </div>
 
-    <div
-      class="border-t border-gray-200 mt-10 pt-6 text-center text-gray-500 text-sm"
-    >
-      © 2026 MarketStore. All rights reserved.
+    <div class="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-500 text-xs">
+      <p>© 2026 Torika-Games. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition">Terms of Service</a>
+        <a href="#" class="hover:text-white transition">Refund Policy</a>
+      </div>
     </div>
   </div>
 </footer>

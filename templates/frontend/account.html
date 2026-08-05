@@ -1,430 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 {% include 'frontend/shared/header.html' %}
-<body>
+<body class="animated-gaming-gradient min-h-screen text-gray-200">
 {% include 'frontend/shared/navbar.html' %}
-<section class="bg-indigo-600 text-white">
-    <div class="max-w-7xl mx-auto px-4 py-14">
 
-        <div class="grid lg:grid-cols-2 gap-10 items-center">
+<!-- HERO PROFILE SECTION -->
+<section class="bg-gaming-darker border-b border-white/5 py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Left Header -->
+            <div class="lg:col-span-7">
+                <span class="inline-flex items-center gap-2 bg-gaming-purple/20 text-gaming-purple border border-gaming-purple/35 px-4.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-gamepad"></i>
+                    Player Dashboard
+                </span>
 
-            <!-- Left -->
-            <div>
-
-                <p class="uppercase tracking-wide text-indigo-200 text-sm">
-                    User Account
-                </p>
-
-                <h1 class="text-4xl md:text-5xl font-bold mt-4 leading-tight">
-                    Manage your profile, orders, and delivery details.
+                <h1 class="text-4xl md:text-5xl font-black text-white mt-4 uppercase tracking-wide leading-tight">
+                    Manage Your Game Library, Keys & Details
                 </h1>
 
-                <p class="text-indigo-100 mt-5 text-lg">
-                    Track your recent purchases, update your information,
-                    and manage your account securely.
+                <p class="text-gray-400 mt-4 text-base">
+                    View active game licenses, recent digital activation logs, and update your personal player parameters securely.
                 </p>
-
             </div>
 
-            <!-- Right -->
-            <div class="bg-white/10 backdrop-blur rounded-3xl p-6 border border-white/20">
-
-                <div class="flex items-center gap-4">
-
-                    <div class="w-16 h-16 rounded-full bg-white text-indigo-600 flex items-center justify-center text-2xl font-bold">
+            <!-- Right Profile Display -->
+            <div class="lg:col-span-5 bg-gaming-surface border border-white/5 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
+                <div class="flex items-center gap-4.5">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-gaming-purple to-gaming-blue text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-gaming-purple/20">
                         AM
                     </div>
 
                     <div>
-                        <h2 class="text-2xl font-bold">
+                        <h2 class="text-xl font-extrabold text-white uppercase tracking-wide">
                             Alex Morgan
                         </h2>
-
-                        <p class="text-indigo-100">
-                            Verified Customer
+                        <p class="text-gaming-cyan text-xs font-semibold uppercase tracking-widest mt-0.5">
+                            Level 42 Verified Player
                         </p>
                     </div>
-
                 </div>
 
                 <div class="grid grid-cols-3 gap-4 mt-8">
-
-                    <div class="bg-white/10 rounded-2xl p-4 text-center">
-                        <p class="text-2xl font-bold">6</p>
-                        <span class="text-sm text-indigo-100">Orders</span>
+                    <div class="bg-[#07070e]/50 border border-white/5 rounded-xl p-3.5 text-center">
+                        <p class="text-xl font-black text-white">12</p>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Games</span>
                     </div>
 
-                    <div class="bg-white/10 rounded-2xl p-4 text-center">
-                        <p class="text-2xl font-bold">2</p>
-                        <span class="text-sm text-indigo-100">Active</span>
+                    <div class="bg-[#07070e]/50 border border-white/5 rounded-xl p-3.5 text-center">
+                        <p class="text-xl font-black text-gaming-purple">2</p>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Pending</span>
                     </div>
 
-                    <div class="bg-white/10 rounded-2xl p-4 text-center">
-                        <p class="text-2xl font-bold">4</p>
-                        <span class="text-sm text-indigo-100">Saved</span>
+                    <div class="bg-[#07070e]/50 border border-white/5 rounded-xl p-3.5 text-center">
+                        <p class="text-xl font-black text-gaming-cyan">4</p>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Wishlist</span>
                     </div>
-
                 </div>
-
             </div>
 
         </div>
-
     </div>
 </section>
 
 
-<!-- Main Content -->
-<section class="max-w-7xl mx-auto px-4 py-12">
+<!-- MAIN CONTENT -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="grid lg:grid-cols-12 gap-10">
 
-    <div class="grid lg:grid-cols-4 gap-8">
-
-        <!-- Sidebar -->
-        <aside class="lg:col-span-1">
-
-            <div class="bg-white rounded-3xl border p-6 ">
-
-                <!-- Profile -->
-                <div class="text-center">
-
-                    <div class="w-24 h-24 rounded-full bg-indigo-600 text-white flex items-center justify-center text-3xl font-bold mx-auto">
+        <!-- SIDEBAR MENU -->
+        <aside class="lg:col-span-3">
+            <div class="bg-gaming-surface border border-white/5 rounded-2xl p-5 shadow-lg backdrop-blur-md space-y-8">
+                <!-- Avatar block -->
+                <div class="text-center pb-6 border-b border-white/5">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-gaming-purple to-gaming-blue text-white flex items-center justify-center text-3xl font-black mx-auto shadow-md">
                         AM
                     </div>
-
-                    <h2 class="text-xl font-bold mt-4">
-                        Alex Morgan
-                    </h2>
-
-                    <p class="text-gray-500 text-sm mt-1">
-                        alex@example.com
-                    </p>
-
+                    <h2 class="text-lg font-extrabold text-white uppercase tracking-wide mt-4">Alex Morgan</h2>
+                    <p class="text-gray-500 text-xs mt-1">alex@example.com</p>
                 </div>
 
-
-                <!-- Menu -->
-                <div class="mt-8 space-y-2">
-
+                <!-- Navigation menu -->
+                <div class="space-y-1.5 font-semibold text-sm">
                     <a href="{{ url_for('home') }}"
-                       class="flex items-center gap-3 bg-indigo-600 text-white px-4 py-3 rounded-2xl font-medium">
-                        Home
+                       class="flex items-center gap-3 bg-gaming-purple text-white px-4 py-3.5 rounded-xl transition shadow-lg shadow-gaming-purple/20">
+                        <i class="fa-solid fa-house text-sm"></i>
+                        <span>Home Page</span>
                     </a>
 
                     <a href="{{ url_for('cart') }}"
-                       class="flex items-center gap-3 hover:bg-gray-100 px-4 py-3 rounded-2xl font-medium transition">
-                        Cart
+                       class="flex items-center gap-3 hover:bg-white/5 text-gray-400 hover:text-white px-4 py-3.5 rounded-xl transition">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span>Shopping Cart</span>
                     </a>
 
                     <a href="{{ url_for('checkout') }}"
-                       class="flex items-center gap-3 hover:bg-gray-100 px-4 py-3 rounded-2xl font-medium transition">
-                        Checkout
+                       class="flex items-center gap-3 hover:bg-white/5 text-gray-400 hover:text-white px-4 py-3.5 rounded-xl transition">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                        <span>Checkout</span>
                     </a>
 
                     <a href="#"
-                       class="flex items-center gap-3 hover:bg-gray-100 px-4 py-3 rounded-2xl font-medium transition">
-                        Settings
+                       class="flex items-center gap-3 hover:bg-white/5 text-gray-400 hover:text-white px-4 py-3.5 rounded-xl transition">
+                        <i class="fa-solid fa-gears text-sm"></i>
+                        <span>Store Settings</span>
                     </a>
 
                     <a href="#"
-                       class="flex items-center gap-3 text-red-500 hover:bg-red-50 px-4 py-3 rounded-2xl font-medium transition">
-                        Logout
+                       class="flex items-center gap-3 text-red-400 hover:bg-red-500/10 px-4 py-3.5 rounded-xl transition">
+                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                        <span>Logout Profile</span>
                     </a>
-
                 </div>
 
-
-                <!-- Status -->
-                <div class="mt-8 bg-green-50 border border-green-200 rounded-2xl p-4">
-
-                    <p class="text-green-600 font-semibold">
-                        Account Status
+                <!-- Verified status alert -->
+                <div class="bg-gaming-green/10 border border-gaming-green/20 rounded-xl p-4">
+                    <p class="text-xs text-gaming-green font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Account Verified
                     </p>
-
-                    <p class="text-sm text-gray-600 mt-2">
-                        Email verified and secure checkout enabled.
+                    <p class="text-[11px] text-gray-400 mt-2 leading-relaxed">
+                        Security verification complete. Instant game activation enabled.
                     </p>
-
                 </div>
-
             </div>
-
         </aside>
 
+        <!-- DASHBOARD CONTENT DETAILS -->
+        <div class="lg:col-span-9 space-y-10">
 
-        <!-- Content -->
-        <div class="lg:col-span-3 space-y-8">
-
-            <!-- Stats -->
+            <!-- QUICK STATS -->
             <div class="grid md:grid-cols-3 gap-6">
-
-                <div class="bg-white rounded-3xl border p-6">
-                    <p class="text-gray-500 text-sm">
-                        Total Orders
-                    </p>
-
-                    <h2 class="text-4xl font-bold mt-3">
-                        6
-                    </h2>
+                <div class="bg-gaming-surface border border-white/5 rounded-2xl p-5 shadow-lg">
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Total Purchases</p>
+                    <h2 class="text-3xl font-black text-white mt-2">12 Games</h2>
                 </div>
 
-                <div class="bg-white rounded-3xl border p-6">
-                    <p class="text-gray-500 text-sm">
-                        Active Orders
-                    </p>
-
-                    <h2 class="text-4xl font-bold mt-3 text-indigo-600">
-                        2
-                    </h2>
+                <div class="bg-gaming-surface border border-white/5 rounded-2xl p-5 shadow-lg border-l-2 border-l-gaming-purple">
+                    <p class="text-[10px] text-gaming-purple uppercase tracking-widest font-bold">Active Orders</p>
+                    <h2 class="text-3xl font-black text-white mt-2">2 Pending</h2>
                 </div>
 
-                <div class="bg-white rounded-3xl border p-6">
-                    <p class="text-gray-500 text-sm">
-                        Wishlist
-                    </p>
-
-                    <h2 class="text-4xl font-bold mt-3">
-                        4
-                    </h2>
+                <div class="bg-gaming-surface border border-white/5 rounded-2xl p-5 shadow-lg">
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Total Saved</p>
+                    <h2 class="text-3xl font-black text-white mt-2">4 Titles</h2>
                 </div>
-
             </div>
 
-
-            <!-- Recent Orders -->
-            <div class="bg-white rounded-3xl border p-6">
-
-                <div class="flex items-center justify-between mb-6">
-
+            <!-- RECENT PURCHASES (Redesigned with Game covers and data) -->
+            <div class="bg-gaming-surface border border-white/5 rounded-2xl p-6 shadow-lg backdrop-blur-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
                     <div>
-                        <p class="text-sm text-gray-500">
-                            Orders
-                        </p>
-
-                        <h2 class="text-2xl font-bold">
-                            Recent Purchases
-                        </h2>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-wider">Purchase History</p>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-wide">Recent Activation Logs</h2>
                     </div>
 
                     <a href="{{ url_for('products') }}"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-2xl font-medium transition">
+                       class="cyber-btn-primary px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition">
+                        <i class="fa-solid fa-gamepad mr-1"></i>
                         Shop Again
                     </a>
-
                 </div>
 
-
-                <!-- Order -->
-                <div class="border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
-
-                    <div class="flex items-center gap-4">
-
-                        <img
-                                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900"
-                                class="w-20 h-20 rounded-2xl object-cover"
-                        >
-
-                        <div>
-                            <h3 class="font-bold text-lg">
-                                VE-2026-1549
-                            </h3>
-
-                            <p class="text-gray-500 text-sm mt-1">
-                                Nova Ultrabook 14, Pulse Pro Headphones
-                            </p>
+                <!-- Order list -->
+                <div class="space-y-4">
+                    <!-- Order item 1 -->
+                    <div class="border border-white/5 bg-[#07070e]/30 rounded-xl p-4.5 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-white/10 transition">
+                        <div class="flex items-center gap-4">
+                            <img
+                                src="https://placehold.co/400x500/1a1a2e/eee?text=Elden+Ring"
+                                class="w-14 h-16 object-cover rounded-lg border border-white/5"
+                                alt="Game cover"
+                            />
+                            <div>
+                                <h3 class="font-extrabold text-white text-base">TG-2026-1549</h3>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">
+                                    Elden Ring, God of War (2018)
+                                </p>
+                            </div>
                         </div>
 
+                        <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 border-white/5 pt-3 md:pt-0 gap-2 w-full md:w-auto">
+                            <span class="text-lg font-black text-gaming-cyan text-neon-glow">$109.98</span>
+                            <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                Pending Verification
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="text-right">
-
-                        <p class="font-bold text-xl text-indigo-600">
-                            $1,549
-                        </p>
-
-                        <span class="bg-yellow-100 text-yellow-600 text-sm px-3 py-1 rounded-full">
-                Processing
-              </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Order -->
-                <div class="border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-5 mt-5">
-
-                    <div class="flex items-center gap-4">
-
-                        <img
-                                src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=900"
-                                class="w-20 h-20 rounded-2xl object-cover"
-                        >
-
-                        <div>
-                            <h3 class="font-bold text-lg">
-                                VE-2026-1108
-                            </h3>
-
-                            <p class="text-gray-500 text-sm mt-1">
-                                ViewMax 27 4K Monitor
-                            </p>
+                    <!-- Order item 2 -->
+                    <div class="border border-white/5 bg-[#07070e]/30 rounded-xl p-4.5 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-white/10 transition">
+                        <div class="flex items-center gap-4">
+                            <img
+                                src="https://placehold.co/400x500/1a1a2e/eee?text=The+Witcher+3:+Wild+Hunt"
+                                class="w-14 h-16 object-cover rounded-lg border border-white/5"
+                                alt="Game cover"
+                            />
+                            <div>
+                                <h3 class="font-extrabold text-white text-base">TG-2026-1108</h3>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">
+                                    The Witcher 3: Wild Hunt, Celeste
+                                </p>
+                            </div>
                         </div>
 
+                        <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 border-white/5 pt-3 md:pt-0 gap-2 w-full md:w-auto">
+                            <span class="text-lg font-black text-white">$59.98</span>
+                            <span class="bg-gaming-green/10 text-gaming-green border border-gaming-green/20 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                Keys Delivered
+                            </span>
+                        </div>
                     </div>
-
-                    <div class="text-right">
-
-                        <p class="font-bold text-xl text-indigo-600">
-                            $429
-                        </p>
-
-                        <span class="bg-green-100 text-green-600 text-sm px-3 py-1 rounded-full">
-                Delivered
-              </span>
-
-                    </div>
-
                 </div>
-
             </div>
 
-
-            <!-- Delivery + Security -->
+            <!-- SECURITY & ADDRESS GRID -->
             <div class="grid md:grid-cols-2 gap-6">
+                <!-- Address card -->
+                <div class="bg-gaming-surface border border-white/5 rounded-2xl p-6 shadow-lg">
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Delivery Parameters</p>
+                    <h2 class="text-xl font-bold text-white uppercase tracking-wide mt-2">Default Address</h2>
 
-                <!-- Address -->
-                <div class="bg-white rounded-3xl border p-6">
-
-                    <p class="text-sm text-gray-500">
-                        Delivery
+                    <p class="text-gray-400 text-sm mt-4 leading-relaxed font-medium">
+                        128 Cyberpunk Street, Suite 404,<br>
+                        Neo San Francisco,<br>
+                        CA 94105, United States
                     </p>
 
-                    <h2 class="text-2xl font-bold mt-2">
-                        Saved Address
-                    </h2>
-
-                    <p class="text-gray-500 mt-4 leading-relaxed">
-                        128 Market Street,
-                        San Francisco,
-                        CA 94105
-                    </p>
-
-                    <button class="w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-2xl font-medium transition">
-                        Use At Checkout
+                    <button class="cyber-btn-secondary w-full mt-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition">
+                        Edit Delivery Info
                     </button>
-
                 </div>
 
+                <!-- Security settings -->
+                <div class="bg-gaming-surface border border-white/5 rounded-2xl p-6 shadow-lg">
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Profile Security</p>
+                    <h2 class="text-xl font-bold text-white uppercase tracking-wide mt-2">Password & Access</h2>
 
-                <!-- Security -->
-                <div class="bg-white rounded-3xl border p-6">
-
-                    <p class="text-sm text-gray-500">
-                        Security
+                    <p class="text-gray-400 text-xs mt-4 leading-relaxed">
+                        Secure credentials prevent unauthorized game key downloads. We recommend updating your account access password regularly.
                     </p>
 
-                    <h2 class="text-2xl font-bold mt-2">
-                        Password & Access
-                    </h2>
-
-                    <p class="text-gray-500 mt-4 leading-relaxed">
-                        Update your password and manage account security settings.
-                    </p>
-
-                    <button class="w-full mt-6 border border-gray-300 hover:border-indigo-600 hover:text-indigo-600 py-3 rounded-2xl font-medium transition">
+                    <button class="cyber-btn-secondary w-full mt-7 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition">
                         Reset Password
                     </button>
-
                 </div>
-
             </div>
 
-
-            <!-- Profile Form -->
-            <div class="bg-white rounded-3xl border p-6">
-
+            <!-- PROFILE PARAMETERS FORM -->
+            <div class="bg-gaming-surface border border-white/5 rounded-2xl p-6 shadow-lg backdrop-blur-md">
                 <div class="flex items-center gap-4 mb-8">
-
-                    <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
-                        1
+                    <div class="w-10 h-10 rounded-xl bg-gaming-purple text-white flex items-center justify-center font-bold shadow-lg shadow-gaming-purple/20">
+                        <i class="fa-solid fa-user-gear"></i>
                     </div>
-
                     <div>
-                        <p class="text-sm text-gray-500">
-                            Profile
-                        </p>
-
-                        <h2 class="text-2xl font-bold">
-                            Account Details
-                        </h2>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-wider">Account parameters</p>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-wide">Player Profile Details</h2>
                     </div>
-
                 </div>
 
-
-                <form class="grid md:grid-cols-2 gap-5">
-
-                    <div>
-                        <label class="block font-medium mb-2">
-                            Full Name
-                        </label>
-
+                <form class="grid md:grid-cols-2 gap-5" onsubmit="event.preventDefault(); alert('Profile parameters updated successfully!');">
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Display Name</label>
                         <input
-                                type="text"
-                                value="Alex Morgan"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600"
-                        >
+                            type="text"
+                            value="Alex Morgan"
+                            class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                            required
+                        />
                     </div>
 
-                    <div>
-                        <label class="block font-medium mb-2">
-                            Email
-                        </label>
-
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Verified Email</label>
                         <input
-                                type="email"
-                                value="alex@example.com"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600"
-                        >
+                            type="email"
+                            value="alex@example.com"
+                            class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                            required
+                        />
                     </div>
 
-                    <div>
-                        <label class="block font-medium mb-2">
-                            Phone
-                        </label>
-
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Contact Phone</label>
                         <input
-                                type="tel"
-                                value="+1 555 012 3456"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600"
-                        >
+                            type="tel"
+                            value="+1 555 012 3456"
+                            class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
+                        />
                     </div>
 
-                    <div>
-                        <label class="block font-medium mb-2">
-                            Status
-                        </label>
-
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Player Status</label>
                         <input
-                                type="text"
-                                value="Verified Customer"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-indigo-600"
-                        >
+                            type="text"
+                            value="Verified Customer"
+                            disabled
+                            class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition opacity-60 cursor-not-allowed"
+                        />
                     </div>
 
+                    <div class="md:col-span-2">
+                        <button type="submit" class="cyber-btn-primary px-8 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition">
+                            Save Player Profile
+                        </button>
+                    </div>
                 </form>
-
-                <button class="mt-8 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-2xl font-medium transition">
-                    Save Profile
-                </button>
-
             </div>
 
         </div>
 
     </div>
-
 </section>
+
 {% include 'frontend/shared/footer.html' %}
 </body>
 </html>
