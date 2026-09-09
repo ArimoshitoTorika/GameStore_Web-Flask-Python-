@@ -16,9 +16,7 @@ app.register_blueprint(front_bp, url_prefix="/")
 app.register_blueprint(admin_bp, url_prefix="/admin")
 app.register_blueprint(api_bp, url_prefix="/api")
 
-# load model
 
-import models
 
 
 def fallback_url_for(error, endpoint, values):

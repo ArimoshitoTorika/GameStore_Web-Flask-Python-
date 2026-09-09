@@ -12,7 +12,6 @@ def checkout():
 
     if not cart_list:
         return redirect('/cart')
-    # total price
     total = 0
     for item in cart_list:
         total += float(item['price']) * float(item['qty'])
@@ -35,7 +34,7 @@ def do_checkout():
     phone = form['phone']
     address = form['address']
 
-    bot_token = "8652371918:AAHNgxYKUcMicPDq1BDPnJr7tqWkPNKLxBU"
+    bot_token = "8962751689:AAHXx7hraZKnx08M5o-7QzJb8J-k378t89s"
     url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
 
     message = ""
@@ -52,7 +51,7 @@ def do_checkout():
     payload = {
         "text": f"{message}",
         "parse_mode": "HTML",
-        "chat_id": "@bot_flask_sv26shop",
+        "chat_id": "@torikagamestoresv26",
         "disable_web_page_preview": False,
         "disable_notification": False,
         "reply_to_message_id": None
@@ -64,9 +63,14 @@ def do_checkout():
     }
 
     try:
-        requests.post(url, json=payload, headers=headers)
-    except Exception:
-        pass
+        res = requests.post(url, json=payload, headers=headers)
+        if not res.ok:
+            from flask import current_app
+            current_app.logger.error(f"Telegram API Error: {res.status_code} - {res.text}")
+    except Exception as e:
+        from flask import current_app
+        current_app.logger.error(f"Telegram API Request Exception: {e}")
+
 
     response = make_response(
         render_template('frontend/index.html', products=pro)
