@@ -37,7 +37,8 @@
                 <div class="card-body" style="margin-top: -55px;">
                     <div class="position-relative d-inline-block mb-3" style="cursor: pointer;" onclick="document.getElementById('avatarInput').click()">
                         <img id="avatarPreview"
-                             src="/static/admin/assets/img/team-2.jpg"
+                             src="{{ user.pfp_original or user.pfp or '/static/admin/assets/img/user.png' }}"
+                             onerror="this.onerror=null;this.src='/static/admin/assets/img/user.png';"
                              alt="User Avatar"
                              class="rounded-circle border border-4 border-white shadow"
                              style="width: 100px; height: 100px; object-fit: cover; display: block;">
@@ -54,12 +55,12 @@
                             <i class="fas fa-camera text-white mb-1" style="font-size: 18px;"></i>
                             <span class="text-white" style="font-size: 10px; font-weight: 600; letter-spacing: 0.04em;">CHANGE</span>
                         </div>
-                        <input type="file" id="avatarInput" accept="image/*" class="d-none" onchange="previewAvatar(event)">
+                        <input type="file" id="avatarInput" name="avatar" accept="image/*" class="d-none" form="editUserForm" onchange="previewAvatar(event)">
                     </div>
 
-                    <h5 class="font-weight-bolder mb-0" id="previewName">John Michael</h5>
-                    <p class="text-sm text-secondary mb-1" id="previewEmail">john@creative-tim.com</p>
-                    <span class="badge bg-gradient-success px-3 py-1 mb-3" id="previewRole">Administrator</span>
+                    <h5 class="font-weight-bolder mb-0" id="previewName">{{ user.username }}</h5>
+                    <p class="text-sm text-secondary mb-1" id="previewEmail">{{ user.email }}</p>
+                    <span class="badge bg-gradient-success px-3 py-1 mb-3" id="previewRole">{{ user.role }}</span>
 
                     <hr class="horizontal dark my-3">
 
@@ -120,13 +121,13 @@
                             </h6>
                             <p class="text-xs text-secondary mb-0">Update the user's profile and account settings.</p>
                         </div>
-                        <span class="badge bg-gradient-info px-3 py-2">ID: #001</span>
+                        <span class="badge bg-gradient-info px-3 py-2">ID: #{{ user.id }}</span>
                     </div>
                     <hr class="horizontal dark mt-3 mb-0">
                 </div>
 
                 <div class="card-body px-4 pt-3 pb-4">
-                    <form id="editUserForm" method="POST" action="#" enctype="multipart/form-data">
+                    <form id="editUserForm" method="POST" action="{{ url_for('do_edit_user', user_id=user.id) }}" enctype="multipart/form-data">
 
                         <!-- Section: Personal Info -->
                         <div class="mb-4">
@@ -146,7 +147,7 @@
                                             <i class="fas fa-user text-secondary" style="font-size:11px;"></i>
                                         </span>
                                         <input type="text" class="form-control border-1 px-2"
-                                               id="username" name="username" value="johnmichael"
+                                               id="username" name="username" value="{{ user.username }}"
                                                placeholder="Username" required
                                                oninput="updatePreviewName()">
                                     </div>
@@ -161,7 +162,7 @@
                                             <i class="fas fa-envelope text-secondary" style="font-size:11px;"></i>
                                         </span>
                                         <input type="email" class="form-control border-1 px-2"
-                                               id="email" name="email" value="john@creative-tim.com"
+                                               id="email" name="email" value="{{ user.email }}"
                                                placeholder="Email address" required
                                                oninput="updatePreviewEmail()">
                                     </div>
@@ -187,11 +188,8 @@
                                     <select class="form-select form-select-sm border-1 px-3"
                                             id="role" name="role" required
                                             onchange="updatePreviewRole()">
-                                        <option value="administrator" selected>Administrator</option>
-                                        <option value="manager">Manager</option>
-                                        <option value="editor">Editor</option>
-                                        <option value="customer">Customer</option>
-                                        <option value="guest">Guest</option>
+                                         <option value="Admin" {% if user.role == 'Admin' or user.role == 'Administrator' %}selected{% endif %}>Admin</option>
+                                         <option value="User" {% if user.role == 'User' %}selected{% endif %}>User</option>
                                     </select>
                                 </div>
                             </div>
@@ -210,7 +208,7 @@
                             </div>
 
                             <div class="row g-3">
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label for="newPassword" class="form-label text-xs font-weight-bold text-secondary text-uppercase mb-1">
                                         New Password
                                     </label>
@@ -227,34 +225,15 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <label for="confirmPassword" class="form-label text-xs font-weight-bold text-secondary text-uppercase mb-1">
-                                        Confirm Password
-                                    </label>
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text border-1 bg-transparent">
-                                            <i class="fas fa-key text-secondary" style="font-size:11px;"></i>
-                                        </span>
-                                        <input type="password" class="form-control border-1 px-2"
-                                               id="confirmPassword" name="confirm_password"
-                                               placeholder="Confirm new password">
-                                        <button class="btn btn-outline-secondary border-1 px-2" type="button"
-                                                onclick="togglePasswordVisibility('confirmPassword', this)">
-                                            <i class="fas fa-eye" style="font-size: 11px;"></i>
-                                        </button>
-                                    </div>
-                                    <div id="passwordMatchMsg" class="text-xs mt-1 d-none"></div>
-                                </div>
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
                         <div class="d-flex align-items-center justify-content-between mt-4 pt-2">
-                            <button type="button"
-                                    class="btn btn-sm btn-outline-danger"
-                                    onclick="confirmDelete()">
+                            <a href="{{ url_for('confirm_delete_user', user_id=user.id) }}"
+                               class="btn btn-sm btn-outline-danger">
                                 <i class="fas fa-trash-alt me-1"></i> Delete User
-                            </button>
+                            </a>
                             <div class="d-flex gap-2">
                                 <a href="{{ url_for('user') }}"
                                    class="btn btn-sm btn-outline-secondary">
@@ -397,48 +376,10 @@
         }
     }
 
-    /* ---- Password match validation ---- */
-    document.getElementById('confirmPassword').addEventListener('input', function () {
-        const pw   = document.getElementById('newPassword').value;
-        const cpw  = this.value;
-        const msg  = document.getElementById('passwordMatchMsg');
-        if (cpw === '') {
-            msg.classList.add('d-none');
-            return;
-        }
-        msg.classList.remove('d-none');
-        if (pw === cpw) {
-            msg.textContent = 'Passwords match';
-            msg.className   = 'text-xs mt-1 text-success';
-        } else {
-            msg.textContent = 'Passwords do not match';
-            msg.className   = 'text-xs mt-1 text-danger';
-        }
-    });
-
     /* ---- Form submit ---- */
     document.getElementById('editUserForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const pw  = document.getElementById('newPassword').value;
-        const cpw = document.getElementById('confirmPassword').value;
-        if (pw && pw !== cpw) {
-            document.getElementById('passwordMatchMsg').textContent = 'Passwords do not match. Please check and try again.';
-            document.getElementById('passwordMatchMsg').className = 'text-xs mt-1 text-danger';
-            document.getElementById('passwordMatchMsg').classList.remove('d-none');
-            return;
-        }
-
         const btn   = document.getElementById('saveBtn');
-        const orig  = btn.innerHTML;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Saving...';
-        btn.disabled  = true;
-
-        setTimeout(() => {
-            btn.innerHTML = orig;
-            btn.disabled  = false;
-            showToast('User updated successfully!', 'success');
-        }, 1200);
     });
 
     /* ---- Delete modal ---- */

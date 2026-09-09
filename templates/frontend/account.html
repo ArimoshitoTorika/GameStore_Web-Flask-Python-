@@ -28,10 +28,20 @@
             <!-- Right Profile Display -->
             <div class="lg:col-span-5 bg-gaming-surface border border-white/5 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
                 <div class="flex items-center gap-4.5">
+                    {% if current_user %}
+                    <img src="{{ current_user.avatar_url }}" alt="{{ current_user.username }}" class="w-16 h-16 rounded-2xl object-cover border border-gaming-purple/50 shadow-lg shadow-gaming-purple/20">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white uppercase tracking-wide">
+                            {{ current_user.username }}
+                        </h2>
+                        <p class="text-gaming-cyan text-xs font-semibold uppercase tracking-widest mt-0.5">
+                            {{ current_user.role }} Verified Player
+                        </p>
+                    </div>
+                    {% else %}
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-gaming-purple to-gaming-blue text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-gaming-purple/20">
                         AM
                     </div>
-
                     <div>
                         <h2 class="text-xl font-extrabold text-white uppercase tracking-wide">
                             Alex Morgan
@@ -40,6 +50,7 @@
                             Level 42 Verified Player
                         </p>
                     </div>
+                    {% endif %}
                 </div>
 
                 <div class="grid grid-cols-3 gap-4 mt-8">
@@ -74,11 +85,17 @@
             <div class="bg-gaming-surface border border-white/5 rounded-2xl p-5 shadow-lg backdrop-blur-md space-y-8">
                 <!-- Avatar block -->
                 <div class="text-center pb-6 border-b border-white/5">
+                    {% if current_user %}
+                    <img src="{{ current_user.avatar_url }}" alt="{{ current_user.username }}" class="w-20 h-20 rounded-2xl object-cover mx-auto shadow-md border border-gaming-purple/40">
+                    <h2 class="text-lg font-extrabold text-white uppercase tracking-wide mt-4">{{ current_user.username }}</h2>
+                    <p class="text-gray-500 text-xs mt-1">{{ current_user.email }}</p>
+                    {% else %}
                     <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-gaming-purple to-gaming-blue text-white flex items-center justify-center text-3xl font-black mx-auto shadow-md">
                         AM
                     </div>
                     <h2 class="text-lg font-extrabold text-white uppercase tracking-wide mt-4">Alex Morgan</h2>
                     <p class="text-gray-500 text-xs mt-1">alex@example.com</p>
+                    {% endif %}
                 </div>
 
                 <!-- Navigation menu -->
@@ -107,7 +124,7 @@
                         <span>Store Settings</span>
                     </a>
 
-                    <a href="#"
+                    <a href="{{ url_for('logout') }}"
                        class="flex items-center gap-3 text-red-400 hover:bg-red-500/10 px-4 py-3.5 rounded-xl transition">
                         <i class="fa-solid fa-right-from-bracket text-sm"></i>
                         <span>Logout Profile</span>
@@ -265,7 +282,7 @@
                         <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Display Name</label>
                         <input
                             type="text"
-                            value="Alex Morgan"
+                            value="{{ current_user.username if current_user else 'Alex Morgan' }}"
                             class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
                             required
                         />
@@ -275,7 +292,7 @@
                         <label class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Verified Email</label>
                         <input
                             type="email"
-                            value="alex@example.com"
+                            value="{{ current_user.email if current_user else 'alex@example.com' }}"
                             class="gaming-input px-4 py-3.5 rounded-xl outline-none text-sm transition"
                             required
                         />

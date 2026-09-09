@@ -17,12 +17,37 @@
                     </div>
                 </div>
                 <ul class="navbar-nav  justify-content-end">
-                    <li class="nav-item d-flex align-items-center">
-                        <a href="javascript:;" class="nav-link text-body font-weight-bold px-0">
-                            <img src="/static/admin/assets/img/bruce-mars.jpg" alt="Profile"
-                                 class="avatar avatar-sm rounded-circle me-2">
-                            <span class="d-sm-inline d-none">Bruce Mars</span>
+                    <li class="nav-item dropdown d-flex align-items-center me-3">
+                        {% if current_user %}
+                        <a href="javascript:;" class="nav-link text-body font-weight-bold px-0 dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ current_user.avatar_url }}" alt="{{ current_user.username }}"
+                                 class="avatar avatar-sm rounded-circle me-2" style="object-fit: cover;">
+                            <span class="d-sm-inline d-none">{{ current_user.username }}</span>
                         </a>
+                        <ul class="dropdown-menu dropdown-menu-end px-2 py-3 me-sm-n4" aria-labelledby="profileDropdown">
+                            <li class="mb-2">
+                                <a class="dropdown-item border-radius-md" href="{{ url_for('edit_user', user_id=current_user.id) }}">
+                                    <div class="d-flex align-items-center py-1">
+                                        <i class="fa fa-user me-2 text-sm text-primary"></i>
+                                        <span class="text-sm font-weight-normal">Profile Details</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item border-radius-md text-danger" href="{{ url_for('admin_logout') }}">
+                                    <div class="d-flex align-items-center py-1">
+                                        <i class="fa fa-sign-out-alt me-2 text-sm text-danger"></i>
+                                        <span class="text-sm font-weight-normal">Logout</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                        {% else %}
+                        <a href="{{ url_for('admin_login') }}" class="nav-link text-body font-weight-bold px-0">
+                            <i class="fa fa-user me-sm-1"></i>
+                            <span class="d-sm-inline d-none">Sign In</span>
+                        </a>
+                        {% endif %}
                     </li>
                     <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
                         <a href="javascript:;" class="nav-link text-body p-0" id="iconNavbarSidenav">
